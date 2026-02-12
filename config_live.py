@@ -1,8 +1,10 @@
+import os
+
 # Name of the file (without .py extension!) that contains the bot
-bot_name = 'bots.bot_template'
+bot_name = os.getenv('BOT_NAME', 'bots.bot_template')
 
 # Datasource is poloniex or binance
-datasource = 'binance'
+datasource = os.getenv('DATASOURCE', 'binance')
 
 revenyou_api_url = 'https://signal.revenyou.io/api/signal/v1/signal'
 
@@ -19,8 +21,8 @@ data_settings_binance = {
 }
 
 buy_signal_settings = {
-    'signal_provider': '[BOT NAME]',
-    'signal_provider_key': '[KEY]',
+    'signal_provider': os.getenv('SIGNAL_PROVIDER', '[BOT NAME]'),
+    'signal_provider_key': os.getenv('SIGNAL_PROVIDER_KEY', '[KEY]'),
     'exchange': datasource,
     'ethbtc': {
         'price_limit': '100', # Buy BTC with a price limit of 100 ETH
